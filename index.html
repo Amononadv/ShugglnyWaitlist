@@ -1,0 +1,266 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shugglny Freelancer – أول منصة سودانية</title>
+  <meta name="description" content="Shugglny – أول منصة سودانية تجمع المستقلين وأصحاب الأعمال. سجّل ليصلك إشعار عند الإطلاق / Join the waitlist." />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Subtle Sudan-inspired pattern (diagonal dash) */
+    .sudan-pattern {
+      background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
+      background-size: 12px 12px;
+    }
+  </style>
+</head>
+<body class="antialiased text-slate-800 selection:bg-blue-200 selection:text-slate-900">
+  <!-- Page Wrapper -->
+  <div class="min-h-screen flex flex-col bg-gradient-to-b from-[#0b4f72] via-[#166792] to-[#f1e7d0]"><!-- Nav -->
+<header class="w-full">
+  <div class="max-w-6xl mx-auto px-4 py-5 flex items-center justify-between">
+    <!-- Temporary Text Logo -->
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-2xl bg-white/90 flex items-center justify-center shadow-md">
+        <span class="font-black text-[#0b4f72]">S</span>
+      </div>
+      <div class="leading-tight">
+        <p class="font-extrabold text-white text-lg tracking-wide">Shugglny</p>
+        <p class="text-white/80 text-xs" data-i18n="tagline">منصة للمستقلين وأصحاب الأعمال</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <!-- Language Toggle -->
+      <button id="langToggle" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm backdrop-blur transition">
+        English
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<main class="flex-1">
+  <section class="sudan-pattern relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 py-14 grid md:grid-cols-2 gap-10 items-center">
+      <!-- Copy + Form -->
+      <div>
+        <h1 class="text-3xl md:text-5xl font-black text-white leading-[1.15] drop-shadow" data-i18n="headline">
+          أول منصة سودانية للمستقلين وأصحاب الأعمال
+        </h1>
+        <p class="mt-4 text-white/90 md:text-lg" data-i18n="subhead">
+          انضم إلى قائمة الانتظار ليصلك إشعار عند الإطلاق. كون ضمن أوّل من يجرّب شُغّلني.
+        </p>
+
+        <!-- Signup Card -->
+        <div class="mt-8 bg-white/95 rounded-2xl shadow-xl p-4 md:p-6 backdrop-blur">
+          <form id="waitlistForm"
+            class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <input type="text" name="name" class="md:col-span-1 px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#166792]" placeholder="الاسم / Name" aria-label="Name" />
+
+            <input required type="email" name="email" class="md:col-span-1 px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#166792]" placeholder="الإيميل / Email" aria-label="Email" />
+
+            <select name="type" class="md:col-span-1 px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#166792]" aria-label="Type">
+              <option value="freelancer">Freelancer / مستقل</option>
+              <option value="client">Client / صاحب عمل</option>
+              <option value="other">Other / أخرى</option>
+            </select>
+
+            <button class="md:col-span-3 h-12 rounded-xl bg-[#0b4f72] hover:bg-[#09435f] text-white font-semibold flex items-center justify-center gap-2 transition" type="submit">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 12H2"/><path d="m15 5 7 7-7 7"/>
+              </svg>
+              <span data-i18n="cta">سجل ليصلك إشعار عند الإطلاق</span>
+            </button>
+          </form>
+
+          <!-- Success / Error messages -->
+          <p id="formMsg" class="mt-3 text-sm"></p>
+        </div>
+
+        <!-- Trust badges -->
+        <div class="mt-5 flex flex-wrap items-center gap-3 text-white/80 text-sm">
+          <span class="px-3 py-1 rounded-full bg-white/10">Made in Sudan</span>
+          <span class="px-3 py-1 rounded-full bg-white/10" data-i18n="badge1">يدعم العربية والإنجليزية</span>
+          <span class="px-3 py-1 rounded-full bg-white/10" data-i18n="badge2">مجاني للتسجيل</span>
+        </div>
+      </div>
+
+      <!-- Illustration -->
+      <div class="relative">
+        <div class="absolute -inset-10 md:-inset-14 blur-3xl opacity-40" aria-hidden>
+          <div class="w-full h-full bg-gradient-to-br from-[#f4d180] via-[#f1e7d0] to-white rounded-full"></div>
+        </div>
+        <div class="relative bg-white/90 rounded-3xl p-6 shadow-2xl">
+          <!-- Simple friendly SVG illustration of Sudanese people working on laptops -->
+          <svg viewBox="0 0 640 360" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sudanese people working on laptops illustration">
+            <defs>
+              <linearGradient id="bg" x1="0" x2="1">
+                <stop offset="0%" stop-color="#0b4f72"/>
+                <stop offset="100%" stop-color="#166792"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="640" height="360" fill="url(#bg)" rx="16"/>
+            <!-- Desk -->
+            <rect x="40" y="250" width="560" height="12" fill="#f4d180" opacity="0.95"/>
+            <!-- Person 1 -->
+            <circle cx="170" cy="150" r="36" fill="#5c3b2e"/>
+            <rect x="120" y="190" width="100" height="60" rx="12" fill="#f1e7d0"/>
+            <rect x="130" y="200" width="80" height="40" rx="8" fill="#0b4f72"/>
+            <rect x="135" y="205" width="42" height="28" rx="4" fill="#0e8aa6"/>
+            <!-- Person 2 -->
+            <circle cx="320" cy="130" r="34" fill="#3c2a20"/>
+            <rect x="270" y="170" width="100" height="60" rx="12" fill="#f1e7d0"/>
+            <rect x="280" y="180" width="80" height="40" rx="8" fill="#0b4f72"/>
+            <rect x="285" y="185" width="42" height="28" rx="4" fill="#0e8aa6"/>
+            <!-- Person 3 -->
+            <circle cx="480" cy="160" r="32" fill="#6a4a3a"/>
+            <rect x="430" y="200" width="100" height="60" rx="12" fill="#f1e7d0"/>
+            <rect x="440" y="210" width="80" height="40" rx="8" fill="#0b4f72"/>
+            <rect x="445" y="215" width="42" height="28" rx="4" fill="#0e8aa6"/>
+            <!-- plants -->
+            <ellipse cx="60" cy="290" rx="24" ry="8" fill="#0e8a66" opacity="0.7"/>
+            <ellipse cx="580" cy="290" rx="24" ry="8" fill="#0e8a66" opacity="0.7"/>
+          </svg>
+          <p class="mt-3 text-center text-slate-600 text-sm" data-i18n="illusCap">سودانيون يعملون معًا — تعاون ونجاح</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why join -->
+  <section class="bg-white/80">
+    <div class="max-w-6xl mx-auto px-4 py-12 grid md:grid-cols-3 gap-6">
+      <div class="bg-white rounded-2xl shadow-md p-6">
+        <h3 class="font-bold text-[#0b4f72]" data-i18n="why1h">فرص شغل حقيقية</h3>
+        <p class="text-slate-600 mt-2" data-i18n="why1p">مشاريع حقيقية لأصحاب الأعمال داخل وخارج السودان.</p>
+      </div>
+      <div class="bg-white rounded-2xl shadow-md p-6">
+        <h3 class="font-bold text-[#0b4f72]" data-i18n="why2h">مجتمع ودعم</h3>
+        <p class="text-slate-600 mt-2" data-i18n="why2p">مجتمع شبابي متعاون، موارد، وإرشاد.</p>
+      </div>
+      <div class="bg-white rounded-2xl shadow-md p-6">
+        <h3 class="font-bold text-[#0b4f72]" data-i18n="why3h">انضم مبكرًا</h3>
+        <p class="text-slate-600 mt-2" data-i18n="why3p">كن من الأوائل واحصل على مزايا مبكرة عند الإطلاق.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="py-8">
+  <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4 text-white/90">
+    <p class="text-sm">© <span id="year"></span> Shugglny. <span data-i18n="rights">جميع الحقوق محفوظة.</span></p>
+    <div class="flex items-center gap-3 text-sm">
+      <a href="#" class="underline/20 hover:underline" data-i18n="privacy">الخصوصية</a>
+      <span class="opacity-60">•</span>
+      <a href="#" class="underline/20 hover:underline" data-i18n="contact">تواصل</a>
+    </div>
+  </div>
+</footer>
+
+  </div>  <!-- Config: Google Apps Script endpoint (paste your URL below) -->  <script>
+    const SCRIPT_URL = 'https://formspree.io/f/xgvnkdpl'; // <-- Replace after you deploy the Apps Script
+  </script>  <!-- i18n + form handler -->  <script>
+    const i18n = {
+      ar: {
+        tagline: 'منصة للمستقلين وأصحاب الأعمال',
+        headline: 'أول منصة سودانية للمستقلين وأصحاب الأعمال',
+        subhead: 'انضم إلى قائمة الانتظار ليصلك إشعار عند الإطلاق. كون ضمن أوّل من يجرّب شُغّلني.',
+        cta: 'سجل ليصلك إشعار عند الإطلاق',
+        badge1: 'يدعم العربية والإنجليزية',
+        badge2: 'مجاني للتسجيل',
+        illusCap: 'سودانيون يعملون معًا — تعاون ونجاح',
+        why1h: 'فرص شغل حقيقية',
+        why1p: 'مشاريع حقيقية لأصحاب الأعمال داخل وخارج السودان.',
+        why2h: 'مجتمع ودعم',
+        why2p: 'مجتمع شبابي متعاون، موارد، وإرشاد.',
+        why3h: 'انضم مبكرًا',
+        why3p: 'كن من الأوائل واحصل على مزايا مبكرة عند الإطلاق.',
+        rights: 'جميع الحقوق محفوظة.',
+        privacy: 'الخصوصية',
+        contact: 'تواصل',
+        success: 'تم تسجيلك بنجاح! سنرسل لك إشعارًا عند الإطلاق.',
+        error: 'عذرًا، حدث خطأ. حاول مرة أخرى لاحقًا.'
+      },
+      en: {
+        tagline: 'Platform for Freelancers & Clients',
+        headline: 'The First Sudanese Platform for Freelancers & Clients',
+        subhead: 'Join the waitlist to get notified at launch. Be among the first to try Shugglny.',
+        cta: 'Join the Waitlist',
+        badge1: 'Arabic & English',
+        badge2: 'Free to join',
+        illusCap: 'Sudanese working together — collaboration & success',
+        why1h: 'Real Opportunities',
+        why1p: 'Real projects from clients inside & outside Sudan.',
+        why2h: 'Community & Support',
+        why2p: 'Youthful community, resources and guidance.',
+        why3h: 'Early Access',
+        why3p: 'Be early and receive launch perks.',
+        rights: 'All rights reserved.',
+        privacy: 'Privacy',
+        contact: 'Contact',
+        success: 'You are in! We\'ll email you at launch.',
+        error: 'Oops, something went wrong. Please try again.'
+      }
+    };
+
+    const els = document.querySelectorAll('[data-i18n]');
+    const langBtn = document.getElementById('langToggle');
+    let current = 'ar';
+
+    function applyLang(lang){
+      els.forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        el.textContent = i18n[lang][key];
+      });
+      document.documentElement.lang = lang;
+      const isRTL = lang === 'ar';
+      document.documentElement.dir = isRTL ? 'rtl' : 'ltr';
+      langBtn.textContent = isRTL ? 'English' : 'العربية';
+    }
+
+    langBtn.addEventListener('click', () => {
+      current = current === 'ar' ? 'en' : 'ar';
+      applyLang(current);
+    });
+
+    applyLang(current);
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Form submit -> Google Apps Script
+    const form = document.getElementById('waitlistForm');
+    const formMsg = document.getElementById('formMsg');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      formMsg.textContent = '';
+
+      const data = new FormData(form);
+      const payload = Object.fromEntries(data.entries());
+      payload.language = current;
+      payload.timestamp = new Date().toISOString();
+
+      try {
+        if (!SCRIPT_URL || SCRIPT_URL.startsWith('PASTE_')) {
+          throw new Error('SCRIPT_URL not configured');
+        }
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors', // Apps Script web app often needs no-cors for simple POST
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        form.reset();
+        formMsg.className = 'mt-3 text-sm text-green-600';
+        formMsg.textContent = i18n[current].success;
+      } catch (err) {
+        console.error(err);
+        formMsg.className = 'mt-3 text-sm text-red-600';
+        formMsg.textContent = i18n[current].error;
+      }
+    });
+  </script></body>
+</html>
